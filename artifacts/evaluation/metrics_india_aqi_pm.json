@@ -1,0 +1,84 @@
+{
+  "target": "india_aqi_pm",
+  "feature_columns": [
+    "india_aqi_pm_lag1",
+    "india_aqi_pm_lag2",
+    "india_aqi_pm_lag3",
+    "india_aqi_pm_lag7",
+    "india_aqi_pm_roll_mean_3",
+    "india_aqi_pm_roll_std_3",
+    "india_aqi_pm_roll_mean_7",
+    "india_aqi_pm_roll_std_7",
+    "pm2_5_mean_lag1",
+    "pm10_mean_lag1",
+    "no2_mean_lag1",
+    "temperature_2m_mean_lag1",
+    "temperature_range_c_lag1",
+    "relative_humidity_2m_mean_lag1",
+    "wind_speed_10m_max_lag1",
+    "precipitation_sum_lag1",
+    "month_sin",
+    "month_cos",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "is_weekend",
+    "latitude",
+    "longitude",
+    "elevation_m"
+  ],
+  "splits": {
+    "train": {
+      "rows": 52700,
+      "start": "2022-08-12",
+      "end": "2025-06-30"
+    },
+    "validation": {
+      "rows": 9200,
+      "start": "2025-07-01",
+      "end": "2025-12-31"
+    },
+    "test": {
+      "rows": 17000,
+      "start": "2026-01-01",
+      "end": "2026-12-06"
+    }
+  },
+  "models": {
+    "persistence_baseline": {
+      "validation": {
+        "mae": 13.97,
+        "rmse": 24.537,
+        "r2": 0.867
+      },
+      "test": {
+        "mae": 17.673,
+        "rmse": 32.824,
+        "r2": 0.8294
+      }
+    },
+    "random_forest": {
+      "validation": {
+        "mae": 13.597,
+        "rmse": 23.216,
+        "r2": 0.881
+      },
+      "test": {
+        "mae": 17.058,
+        "rmse": 30.757,
+        "r2": 0.8502
+      }
+    },
+    "gradient_boosting": {
+      "validation": {
+        "mae": 13.72,
+        "rmse": 23.121,
+        "r2": 0.8819
+      },
+      "test": {
+        "mae": 17.213,
+        "rmse": 30.773,
+        "r2": 0.85
+      }
+    }
+  }
+}
